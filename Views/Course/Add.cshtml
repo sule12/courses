@@ -1,0 +1,39 @@
+﻿@model Course
+
+@{
+	ViewData["Title"] = "Add a new Course";
+}
+
+<form asp-controller="Course" asp-action="GetAddCourse" method="post" enctype="application/x-www-form-urlencoded">
+	
+<div class="text-danger" asp-validation-summary="All"></div>
+
+<div class=form-group>
+
+	<label asp-for="Name">Name</label>
+	<input type="text" asp-for="Name" class="form-control"/>
+
+</div>
+<div class=form-group>
+
+	<label asp-for="Instructor">Instructor</label>
+	<input type="text" asp-for="Instructor" class="form-control"/>
+
+</div>
+<div class=form-group>
+
+	<label asp-for="StartDate">StartDate</label>
+	<input type="date" asp-for="StartDate" class="form-control"/>
+
+</div>
+<div class=form-group>
+
+	<label asp-for="RoomNumber">RoomNumber</label>
+	<input type="text" asp-for="RoomNumber" class="form-control"/>
+
+</div>
+
+<button type="submit" class="btn btn-primary">Add</button>
+<a asp-controller="Course" asp-action="AllCourses" class="btn btn-primary">Cancel</a>
+
+</form>

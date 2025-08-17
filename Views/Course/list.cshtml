@@ -1,0 +1,39 @@
+﻿@model List<Course>
+
+@{
+	ViewData["Title"] = "All My Courses";
+
+}
+
+<a asp-Controller="Course" asp-action="GetAddCourse">Add a new Course </a>
+<table class="table table-bordered table-striped">
+	<thead>
+		<tr>
+			<th>Name</th>
+			<th>Instructor</th>
+			<th>StartDate</th>
+			<th>Room #</th>
+			<th># of Students</th>
+			<th>Action</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (Course cs in Model)
+		{
+			<tr>
+				<td>@cs.Name</td>
+					<td>@cs.Instructor</td>
+						<td>@cs.StartDate?.ToString("d")</td>
+							<td>@cs.RoomNumber</td>
+								<td>@cs.CourseId</td>
+										<td>	<a asp-controller="Course" asp-action="ManageCourseById" asp-route-id="@cs.CourseId">Manage</a>
+									<span class="mx-1">|</span>
+											<a asp-controller="Course" asp-action="GetEditCourseById" asp-route-id="@cs.CourseId">Edit</a></td>
+							
+
+			</tr>
+		}
+	</tbody>
+
+</table>
+

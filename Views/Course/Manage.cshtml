@@ -1,0 +1,68 @@
+﻿@model Course
+@{
+	ViewData["Title"] = "Manage Your Course";
+}
+
+<div>
+	<a asp-controller="Course" asp-action="AllCourses">All Courses</a>
+	<span class="mx-1">|</span>
+			<a asp-controller="Course" asp-action="GetEditCourseById" asp-route-id="CourseId">Edit this Course</a></td>
+		<span class="mx-1">|</span>
+			<a asp-Controller="Course" asp-action="GetAddCourse">Add a new Course </a>
+		<h3>Course Summary:</h3>
+		<p>The course @Model.Name is in room @Model.RoomNumber starting on @Model.StartDate and the instructor is @Model.Instructor</p>
+			</div>	
+
+
+	@if (Model.Students !=null && Model.Students.Any())
+{
+	<table class="table table-bordered table-striped">
+	<thead>
+		<tr>
+			<th>Name</th>
+			<th>Email</th>
+			<th>Status</th>
+		</tr>
+	</thead>
+					
+					<tbody>
+			@foreach (var student in Model.Students)
+			{
+					<tr>
+								<td>	@student.StudentName  </td>
+										<td>
+
+						@student.Email 
+								</td>
+									<td>
+						@student.Status  
+								</td>
+				
+					</tr>
+						
+			}
+		</tbody>
+				</table>
+}
+
+	else {
+		<p>No Students yet - you should add some</p>
+	}
+	
+			<form asp-action="AddStudent" method="post">
+				<input type="hidden" name="CourseId" value="@Model.CourseId"/>
+				<label for="StudentName">Student Name</label>
+				<input type="text" name="StudentName"/>
+					<label for="Email">Email</label>
+				<input type="email" name="Email"/>
+				<button type="submit" class="btn btn-primary">Create Student</button>
+				
+
+			</form>
+			<div>
+					<form asp-controller="Course"  asp-action="SendConfirmationEmails" method="post">
+						<input type="hidden" name="courseId" value="@Model.CourseId"/>
+				 
+					<button type="submit" class="btn btn-primary">Send Confirmation messages</button>
+					</form>
+				</div>
